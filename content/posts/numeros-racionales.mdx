@@ -12,6 +12,7 @@ En matemáticas, un número racional es cualquier número que puede expresarse c
 ## Representación
 
 El conjunto de números racionales se denota por $\mathbb{Q}$.
+
 $$
 \mathbb{Q} = \left\{ \frac{p}{q} \mid p, q \in \mathbb{Z}, q \neq 0 \right\}
 $$
@@ -21,9 +22,11 @@ $$
 En el contexto de métodos numéricos y computación, la representación de números es crítica.
 
 ### Punto Flotante vs. Racionales Exactos
+
 La mayoría de los cálculos numéricos se realizan utilizando aritmética de punto flotante (IEEE 754), que es una aproximación. Sin embargo, esto puede introducir **errores de redondeo**.
 
 Para aplicaciones que requieren precisión absoluta, se pueden utilizar bibliotecas de **aritmética racional** que almacenan el numerador y el denominador como enteros arbitrariamente grandes, evitando la pérdida de precisión en operaciones como sumas y multiplicaciones.
 
 ### Errores Numéricos
+
 Entender la diferencia entre el valor real (racional o irracional) y su representación en máquina es fundamental para analizar la estabilidad y convergencia de los algoritmos numéricos.

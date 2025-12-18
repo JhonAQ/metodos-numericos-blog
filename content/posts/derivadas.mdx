@@ -22,17 +22,21 @@ $$
 Cuando trabajamos con datos discretos o algoritmos computacionales, aproximamos este límite usando diferencias finitas.
 
 ### Diferencia Hacia Adelante (Forward Difference)
+
 $$
 f'(x) \approx \frac{f(x+h) - f(x)}{h}
 $$
 
 ### Diferencia Hacia Atrás (Backward Difference)
+
 $$
 f'(x) \approx \frac{f(x) - f(x-h)}{h}
 $$
 
 ### Diferencia Centrada (Central Difference)
+
 Es generalmente más precisa que las anteriores:
+
 $$
 f'(x) \approx \frac{f(x+h) - f(x-h)}{2h}
 $$
@@ -40,6 +44,7 @@ $$
 ## Aplicaciones
 
 Las derivadas numéricas son esenciales en:
+
 - Resolución de ecuaciones diferenciales ordinarias (EDO).
 - Métodos de optimización (como el descenso de gradiente).
 - Análisis de sensibilidad.
