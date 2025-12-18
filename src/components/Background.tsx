@@ -1,19 +1,22 @@
-
 export function Background() {
   return (
-    <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
-      {/* Deep blue gradient base */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800" />
-      
-      {/* Moving blobs */}
-      <div className="absolute top-0 -left-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
-      <div className="absolute top-0 -right-4 w-72 h-72 bg-yellow-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
-      <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
-      
-      {/* Extra shapes for Blowfish feel */}
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse"></div>
-      
-      {/* Grid pattern overlay (optional, adds texture) */}
+    <div className="fixed inset-0 z-[-1] overflow-hidden pointer-events-none bg-[#0f172a]">
+      {/* Base gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-[#0f172a] to-slate-950" />
+
+      {/* Diagonal Pill Shapes - Blowfish Style */}
+      {/* Large soft gradients */}
+      <div className="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] bg-blue-600/10 rounded-full rotate-12 blur-[100px]"></div>
+      <div className="absolute top-[20%] -right-[20%] w-[60%] h-[60%] bg-teal-500/10 rounded-full -rotate-12 blur-[100px]"></div>
+
+      {/* Distinct diagonal pills */}
+      <div className="absolute top-[10%] left-[15%] w-[500px] h-[120px] bg-white/[0.02] rounded-full -rotate-45 transform origin-center"></div>
+      <div className="absolute top-[30%] left-[35%] w-[300px] h-[80px] bg-white/[0.02] rounded-full -rotate-45 transform origin-center"></div>
+      <div className="absolute top-[50%] right-[10%] w-[600px] h-[150px] bg-white/[0.03] rounded-full -rotate-45 transform origin-center"></div>
+      <div className="absolute bottom-[10%] left-[20%] w-[400px] h-[100px] bg-white/[0.02] rounded-full -rotate-45 transform origin-center"></div>
+      <div className="absolute -bottom-[10%] right-[30%] w-[500px] h-[120px] bg-white/[0.02] rounded-full -rotate-45 transform origin-center"></div>
+
+      {/* Grid pattern overlay */}
       <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.02]"></div>
     </div>
   );
