@@ -1,0 +1,34 @@
+---
+title: "Resolución de Sistemas de Ecuaciones"
+date: "2025-12-16"
+description: "Métodos directos e iterativos para resolver sistemas de ecuaciones lineales y no lineales."
+tags: ["ecuaciones", "sistemas-lineales", "metodos-iterativos"]
+---
+
+# Sistemas de Ecuaciones
+
+Resolver sistemas de ecuaciones es un problema central en la computación científica y la ingeniería. Un sistema de ecuaciones lineales se puede escribir en forma matricial como $Ax = b$.
+
+## Métodos Directos
+
+Estos métodos intentan encontrar la solución exacta (salvo errores de redondeo) en un número finito de pasos.
+
+### Eliminación Gaussiana
+Transforma la matriz aumentada del sistema en una forma escalonada para resolver las variables mediante sustitución hacia atrás.
+
+### Factorización LU
+Descompone la matriz $A$ en el producto de una matriz triangular inferior ($L$) y una triangular superior ($U$), facilitando la resolución de sistemas con el mismo $A$ pero diferentes vectores $b$.
+
+## Métodos Iterativos
+
+Estos métodos generan una secuencia de aproximaciones que convergen a la solución exacta. Son preferidos para sistemas muy grandes y dispersos.
+
+### Método de Jacobi
+Despeja cada variable en función de las otras de la iteración anterior.
+
+### Método de Gauss-Seidel
+Similar a Jacobi, pero utiliza los valores actualizados tan pronto como están disponibles, lo que suele acelerar la convergencia.
+
+## Sistemas No Lineales
+
+Para sistemas donde las ecuaciones no son lineales, se utilizan métodos como el de **Newton-Raphson** generalizado para sistemas, que se basa en la linealización local mediante la matriz Jacobiana.

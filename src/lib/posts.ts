@@ -79,3 +79,22 @@ export async function getPostData(slug: string): Promise<PostData> {
     ...(matterResult.data as { title: string; date: string; description: string; tags?: string[]; image?: string }),
   };
 }
+
+export function getAllTags(): Record<string, number> {
+  const allPosts = getSortedPostsData();
+  const tagsCount: Record<string, number> = {};
+
+  allPosts.forEach((post) => {
+    if (post.tags) {
+      post.tags.forEach((tag) => {
+        if (tag in tagsCount) {
+          tagsCount[tag] += 1;
+        } else {
+          tagsCount[tag] = 1;
+        }
+      });
+    }
+  });
+
+  return tagsCount;
+}

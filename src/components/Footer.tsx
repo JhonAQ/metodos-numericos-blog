@@ -7,7 +7,7 @@ export function Footer() {
       <Container>
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-sm text-gray-400">
-            © {new Date().getFullYear()} Blowfish Next. Powered by Next.js.
+            © {new Date().getFullYear()} Métodos Numéricos. Powered by Next.js.
           </div>
 
           <div className="flex items-center gap-4">

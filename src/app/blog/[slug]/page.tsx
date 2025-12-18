@@ -3,6 +3,9 @@ import { Container } from "@/components/Container";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { Calendar, Clock, Tag } from "lucide-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 
 export async function generateStaticParams() {
   const paths = getAllPostSlugs();
@@ -17,7 +20,12 @@ export default async function Post({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const postData = await getPostData(slug);
+  let postData;
+  try {
+    postData = await getPostData(slug);
+  } catch (error) {
+    notFound();
+  }
 
   return (
     <article className="py-12">
@@ -67,7 +75,15 @@ export default async function Post({
 
           {/* Content */}
           <div className="prose prose-invert prose-lg max-w-none prose-headings:text-white prose-a:text-primary hover:prose-a:text-primary/80 prose-strong:text-white prose-code:text-primary prose-pre:bg-slate-900 prose-pre:border prose-pre:border-white/10">
-            <MDXRemote source={postData.content} />
+            <MDXRemote
+              source={postData.content}
+              options={{
+                mdxOptions: {
+                  remarkPlugins: [remarkMath],
+                  rehypePlugins: [rehypeKatex],
+                },
+              }}
+            />
           </div>
         </div>
       </Container>

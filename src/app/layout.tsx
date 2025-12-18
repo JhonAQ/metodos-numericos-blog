@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Background } from "@/components/Background";
+import "katex/dist/katex.min.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Blowfish Next.js Blog",
-  description: "A beautiful blog inspired by the Blowfish Hugo theme",
+  title: "Métodos Numéricos Blog",
+  description: "Blog educativo sobre matemáticas y métodos numéricos",
 };
 
 export default function RootLayout({
