@@ -1,6 +1,6 @@
-import Link from 'next/link';
-import { Container } from './Container';
-import { Fish, Search, Github } from 'lucide-react';
+import Link from "next/link";
+import { Container } from "./Container";
+import { Fish, Search, Github } from "lucide-react";
 
 export function Header() {
   return (
@@ -12,23 +12,37 @@ export function Header() {
               <div className="p-2 bg-primary/10 rounded-full group-hover:bg-primary/20 transition-colors">
                 <Fish className="w-8 h-8 text-primary" />
               </div>
-              <span className="text-2xl font-bold tracking-tight">Blowfish Next</span>
+              <span className="text-2xl font-bold tracking-tight">
+                Blowfish Next
+              </span>
             </Link>
           </div>
-          
+
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
-            <Link href="/" className="hover:text-primary transition-colors">Blog</Link>
-            <Link href="/about" className="hover:text-primary transition-colors">About</Link>
-            <Link href="/tags" className="hover:text-primary transition-colors">Tags</Link>
+            <Link href="/" className="hover:text-primary transition-colors">
+              Blog
+            </Link>
+            <Link
+              href="/about"
+              className="hover:text-primary transition-colors"
+            >
+              About
+            </Link>
+            <Link href="/tags" className="hover:text-primary transition-colors">
+              Tags
+            </Link>
           </div>
 
           <div className="flex items-center gap-4">
-            <button className="p-2 hover:bg-white/5 rounded-md transition-colors" aria-label="Search">
+            <button
+              className="p-2 hover:bg-white/5 rounded-md transition-colors"
+              aria-label="Search"
+            >
               <Search className="w-5 h-5" />
             </button>
-            <a 
-              href="https://github.com" 
-              target="_blank" 
+            <a
+              href="https://github.com"
+              target="_blank"
               rel="noopener noreferrer"
               className="p-2 hover:bg-white/5 rounded-md transition-colors"
               aria-label="GitHub"

@@ -9,9 +9,7 @@ export default function Home() {
     <div className="py-12">
       <Container>
         <div className="mb-12 text-center md:text-left">
-          <h1 className="text-4xl font-bold tracking-tight mb-4">
-            Reciente
-          </h1>
+          <h1 className="text-4xl font-bold tracking-tight mb-4">Reciente</h1>
           <p className="text-lg text-gray-400">
             Explora las últimas publicaciones y tutoriales.
           </p>

@@ -1,8 +1,8 @@
-import { getPostData, getAllPostSlugs } from '@/lib/posts';
-import { Container } from '@/components/Container';
-import { MDXRemote } from 'next-mdx-remote/rsc';
-import { Calendar, Clock, Tag } from 'lucide-react';
-import Link from 'next/link';
+import { getPostData, getAllPostSlugs } from "@/lib/posts";
+import { Container } from "@/components/Container";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import { Calendar, Clock, Tag } from "lucide-react";
+import Link from "next/link";
 
 export async function generateStaticParams() {
   const paths = getAllPostSlugs();
@@ -11,7 +11,11 @@ export async function generateStaticParams() {
   }));
 }
 
-export default async function Post({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Post({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const postData = await getPostData(slug);
 
@@ -38,8 +42,12 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
             </h1>
 
             <div className="flex flex-wrap justify-center gap-2">
-              {postData.tags?.map(tag => (
-                <Link key={tag} href={`/tags/${tag}`} className="px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors">
+              {postData.tags?.map((tag) => (
+                <Link
+                  key={tag}
+                  href={`/tags/${tag}`}
+                  className="px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium hover:bg-primary/20 transition-colors"
+                >
                   #{tag}
                 </Link>
               ))}
@@ -49,8 +57,11 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
           {/* Featured Image */}
           {postData.image && (
             <div className="mb-12 rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-video relative bg-slate-800">
-               {/* In a real app, use Next.js Image component */}
-               <div className="w-full h-full bg-cover bg-center" style={{ backgroundImage: `url(${postData.image})` }} />
+              {/* In a real app, use Next.js Image component */}
+              <div
+                className="w-full h-full bg-cover bg-center"
+                style={{ backgroundImage: `url(${postData.image})` }}
+              />
             </div>
           )}
 

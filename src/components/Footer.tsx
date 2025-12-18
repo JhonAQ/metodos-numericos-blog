@@ -1,5 +1,5 @@
-import { Container } from './Container';
-import { Coffee } from 'lucide-react';
+import { Container } from "./Container";
+import { Coffee } from "lucide-react";
 
 export function Footer() {
   return (
@@ -9,7 +9,7 @@ export function Footer() {
           <div className="text-sm text-gray-400">
             © {new Date().getFullYear()} Blowfish Next. Powered by Next.js.
           </div>
-          
+
           <div className="flex items-center gap-4">
             <span className="text-sm text-gray-400">Hecho con ❤️</span>
             <div className="p-3 bg-yellow-400 rounded-full text-black hover:scale-110 transition-transform cursor-pointer">

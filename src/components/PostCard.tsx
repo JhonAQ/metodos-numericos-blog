@@ -1,22 +1,25 @@
-import Link from 'next/link';
-import { Calendar, Clock } from 'lucide-react';
-import { PostData } from '@/lib/posts';
+import Link from "next/link";
+import { Calendar, Clock } from "lucide-react";
+import { PostData } from "@/lib/posts";
 
-export function PostCard({ post }: { post: Omit<PostData, 'content'> }) {
+export function PostCard({ post }: { post: Omit<PostData, "content"> }) {
   return (
     <Link href={`/blog/${post.slug}`} className="group block h-full">
       <article className="h-full flex flex-col bg-card border border-card-border rounded-2xl overflow-hidden hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5">
         {/* Image Placeholder or Actual Image */}
         <div className="aspect-video w-full bg-gradient-to-br from-slate-800 to-slate-700 relative overflow-hidden">
           {post.image ? (
-             // In a real app, use Next.js Image component
-             <div className="w-full h-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500" style={{ backgroundImage: `url(${post.image})` }} />
+            // In a real app, use Next.js Image component
+            <div
+              className="w-full h-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-500"
+              style={{ backgroundImage: `url(${post.image})` }}
+            />
           ) : (
             <div className="w-full h-full flex items-center justify-center text-slate-600">
               <span className="text-4xl opacity-20 font-bold">IMG</span>
             </div>
           )}
-          
+
           {/* Overlay gradient */}
           <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-60" />
         </div>
@@ -43,8 +46,11 @@ export function PostCard({ post }: { post: Omit<PostData, 'content'> }) {
           </p>
 
           <div className="flex flex-wrap gap-2 mt-auto">
-            {post.tags?.map(tag => (
-              <span key={tag} className="px-2 py-1 rounded-md bg-primary/10 text-primary text-xs font-medium border border-primary/20">
+            {post.tags?.map((tag) => (
+              <span
+                key={tag}
+                className="px-2 py-1 rounded-md bg-primary/10 text-primary text-xs font-medium border border-primary/20"
+              >
                 #{tag}
               </span>
             ))}
